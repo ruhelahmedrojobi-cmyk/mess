@@ -44,7 +44,7 @@
 .ro .cell, .ro .daybtn { pointer-events: none; }
 body {
   margin: 0;
-  background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5;
+  background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.55; font-variant-numeric: lining-nums tabular-nums; -webkit-font-smoothing: antialiased;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0 96px;
@@ -228,7 +228,7 @@ nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; }
     <!-- মিল -->
     <section id="tab-meals" hidden>
       <h2>মিলের তালিকা</h2>
-      <p class="hint">✓ মানে মিল খেয়েছে, ✗ মানে খায়নি। ঘরে চাপলে ১ মিল করে বাড়বে (✓, ✓২, ✓৩ … সর্বোচ্চ ১০, তারপর আবার ✗)। এক মিল কমাতে ঘরে চেপে ধরে রাখুন (কম্পিউটারে ডান ক্লিক)। <span class="editonly">তারিখে চাপলে ওই দিনে সবার ✓ বসবে।</span></p>
+      <p class="hint">✓ মানে মিল খেয়েছে, ✗ মানে খায়নি। ঘরে চাপলে 1 মিল করে বাড়বে (✓, ✓2, ✓3 … সর্বোচ্চ 10, তারপর আবার ✗)। এক মিল কমাতে ঘরে চেপে ধরে রাখুন (কম্পিউটারে ডান ক্লিক)। <span class="editonly">তারিখে চাপলে ওই দিনে সবার ✓ বসবে।</span></p>
       <div id="mealGrid"></div>
     </section>
 
@@ -244,7 +244,7 @@ nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; }
         <form class="add" id="depForm">
           <div class="row2">
             <label class="f" for="depMember">কে জমা দিয়েছে<select id="depMember"></select></label>
-            <label class="f" for="depAmount">টাকা<input id="depAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন ৩০০"></label>
+            <label class="f" for="depAmount">টাকা<input id="depAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন 300"></label>
           </div>
           <div class="row2">
             <label class="f" for="depDate">তারিখ<input type="date" id="depDate"></label>
@@ -271,7 +271,7 @@ nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; }
           </div>
           <div class="row2">
             <label class="f" for="bzItem">কী কেনা হয়েছে<input id="bzItem" type="text" placeholder="মাছ, সবজি, চাল…"></label>
-            <label class="f" for="bzAmount">কত টাকা খরচ<input id="bzAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন ১২০০"></label>
+            <label class="f" for="bzAmount">কত টাকা খরচ<input id="bzAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন 1200"></label>
           </div>
           <button class="btn" type="submit">খরচ যোগ করুন</button>
         </form>
@@ -309,12 +309,12 @@ nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; }
 
       <div class="panel editonly" style="margin-top:16px">
         <h2>কিস্তির পরিমাণ</h2>
-        <p class="sub" style="margin-bottom:10px">প্রতি মাসের ১, ১৫ ও ২৫ তারিখে জনপ্রতি কত টাকা জমা দেওয়া হয়।</p>
+        <p class="sub" style="margin-bottom:10px">প্রতি মাসের 1, 15 ও 25 তারিখে জনপ্রতি কত টাকা জমা দেওয়া হয়।</p>
         <form class="add" id="instForm">
           <div class="row3">
-            <label class="f" for="inst1">১ তারিখ<input id="inst1" type="number" inputmode="decimal" min="0" step="any"></label>
-            <label class="f" for="inst2">১৫ তারিখ<input id="inst2" type="number" inputmode="decimal" min="0" step="any"></label>
-            <label class="f" for="inst3">২৫ তারিখ<input id="inst3" type="number" inputmode="decimal" min="0" step="any"></label>
+            <label class="f" for="inst1">1 তারিখ<input id="inst1" type="number" inputmode="decimal" min="0" step="any"></label>
+            <label class="f" for="inst2">15 তারিখ<input id="inst2" type="number" inputmode="decimal" min="0" step="any"></label>
+            <label class="f" for="inst3">25 তারিখ<input id="inst3" type="number" inputmode="decimal" min="0" step="any"></label>
           </div>
           <button class="btn" type="submit">সেভ করুন</button>
         </form>
@@ -379,10 +379,10 @@ window.FIREBASE_CONFIG = {
   function todayStr() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function shiftMonth(m, delta) { var p = m.split("-").map(Number); var d = new Date(p[0], p[1] - 1 + delta, 1); return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
   function daysInMonth(m) { var p = m.split("-").map(Number); return new Date(p[0], p[1], 0).getDate(); }
-  function monthLabel(m) { var p = m.split("-").map(Number); return new Date(p[0], p[1] - 1, 1).toLocaleDateString("bn-BD", { month: "long", year: "numeric" }); }
-  function dateLabel(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("bn-BD", { day: "numeric", month: "short", weekday: "short" }); }
-  function dayLabel(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("bn-BD", { day: "numeric", weekday: "short" }); }
-  function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString("bn-BD", { maximumFractionDigits: 2 }); }
+  function monthLabel(m) { var p = m.split("-").map(Number); return new Date(p[0], p[1] - 1, 1).toLocaleDateString("bn-BD-u-nu-latn", { month: "long", year: "numeric" }); }
+  function dateLabel(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("bn-BD-u-nu-latn", { day: "numeric", month: "short", weekday: "short" }); }
+  function dayLabel(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("bn-BD-u-nu-latn", { day: "numeric", weekday: "short" }); }
+  function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString("bn-BD-u-nu-latn", { maximumFractionDigits: 2 }); }
   function money(n) { return "৳" + fmt(n); }
   function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
@@ -750,7 +750,7 @@ window.FIREBASE_CONFIG = {
   }
 
   function sampleOffer() {
-    return h("div", { class: "note" }, "আগে একবার দেখে নিতে চান? ৪ জন সদস্যের নমুনা তথ্য দিয়ে হিসাব কেমন দেখায় দেখুন। পরে এক চাপে মুছে ফেলা যাবে।", h("div", { style: "margin-top:8px" }, h("button", { class: "btn ghost sm", type: "button", text: "নমুনা তথ্য দেখুন", onclick: loadSample })));
+    return h("div", { class: "note" }, "আগে একবার দেখে নিতে চান? 4 জন সদস্যের নমুনা তথ্য দিয়ে হিসাব কেমন দেখায় দেখুন। পরে এক চাপে মুছে ফেলা যাবে।", h("div", { style: "margin-top:8px" }, h("button", { class: "btn ghost sm", type: "button", text: "নমুনা তথ্য দেখুন", onclick: loadSample })));
   }
   async function loadSample() {
     var names = ["রাকিব", "সাকিব", "তানভীর", "ফাহিম"], ids = [];
@@ -785,7 +785,7 @@ window.FIREBASE_CONFIG = {
     var c = calc(), ms = memberList(), N = daysInMonth(state.month), box = $("report"), m = state.month;
     box.replaceChildren();
     var mg = data.members[managerId()] ? memberName(managerId()) : "";
-    var today = new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" });
+    var today = new Date().toLocaleDateString("bn-BD-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
     box.append(h("div", { class: "r-head" },
       h("div", { class: "r-name", text: MESS_NAME }),
       h("div", { class: "r-title", text: "মাসিক খাবারের হিসাব · " + monthLabel(m) }),
@@ -793,7 +793,7 @@ window.FIREBASE_CONFIG = {
     var kp = [["মোট বাজার খরচ", money(c.totalBazar)], ["মোট মিল", fmt(c.totalMeals)], ["মিল রেট", c.totalMeals ? money(c.rate) : "—", true], ["মোট জমা", money(c.totalDeposit)], [c.left >= 0 ? "ম্যানেজারের হাতে বাকি" : "জমার চেয়ে বেশি খরচ", money(Math.abs(c.left))]];
     box.append(h("div", { class: "r-kpis" }, kp.map(function (k) { return h("div", { class: "r-kpi" + (k[2] ? " main" : "") }, h("small", { text: k[0] }), h("b", { text: k[1] })); })));
 
-    // ১. সদস্যভিত্তিক হিসাব
+    // 1. সদস্যভিত্তিক হিসাব
     var tm = 0, td = 0, tc = 0;
     var rows1 = c.rows.map(function (r) {
       tm += r.meals; td += r.deposit; tc += r.cost;
@@ -805,7 +805,7 @@ window.FIREBASE_CONFIG = {
       rTable([["নাম"], ["মোট মিল", "r-n"], ["জমা", "r-n"], ["মিলের খরচ", "r-n"], ["ফলাফল"]], rows1,
         h("tr", {}, rTd("মোট"), rTd(fmt(tm), "r-n"), rTd(money(td), "r-n"), rTd(money(tc), "r-n"), rTd(""))));
 
-    // ২. কিস্তি ও জমা
+    // 2. কিস্তি ও জমা
     var rows2 = ms.map(function (mm) {
       var tds = [1, 2, 3].map(function (n) {
         var d = data.deposits["i" + m + "-" + n + "-" + mm.id];
@@ -819,7 +819,7 @@ window.FIREBASE_CONFIG = {
     box.append(h("div", { class: "r-h", text: "কিস্তি ও জমা" }),
       rTable([["নাম"], [fmtDay(INST_DAYS[0]), "r-n"], [fmtDay(INST_DAYS[1]), "r-n"], [fmtDay(INST_DAYS[2]), "r-n"], ["অতিরিক্ত জমা", "r-n"], ["মোট জমা", "r-n"]], rows2));
 
-    // ৩. দৈনিক মিল
+    // 3. দৈনিক মিল
     var colTot = ms.map(function () { return 0; }), gt = 0, rows3 = [];
     for (var d = 1; d <= N; d++) {
       var ds = m + "-" + pad(d), sum = 0, doc = data.meals[ds], counts = (doc && doc.counts) || {};
@@ -831,7 +831,7 @@ window.FIREBASE_CONFIG = {
       rTable([["তারিখ"]].concat(ms.map(function (x) { return [x.name, "r-c"]; })).concat([["মোট", "r-c"]]), rows3,
         h("tr", {}, rTd("মোট"), colTot.map(function (t) { return h("td", { class: "r-c", text: fmt(t) }); }), h("td", { class: "r-c", text: fmt(gt) }))));
 
-    // ৪. বাজারের তালিকা
+    // 4. বাজারের তালিকা
     var bz = Object.keys(data.bazar).map(function (id) { return data.bazar[id]; }).filter(function (b) { return inMonth(b.date); })
       .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     box.append(h("div", { class: "r-h", text: "বাজারের তালিকা" }));
